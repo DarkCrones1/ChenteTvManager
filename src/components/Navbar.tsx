@@ -1,16 +1,11 @@
-
 export default function Navbar() {
     return (
-        <nav className="bg-white shadow">
+        <nav className="bg-gray-200 shadow">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between h-16">
-                    <div className="flex">
-                        <div className="flex-shrink-0">
-                            <h1 className="text-xl font-bold">ChenteTV Manager</h1>
-                        </div>
-                    </div>
-                    <div className="hidden md:block">
-                    </div>
+                <div className="h-16 flex items-center justify-center">
+                    <h1 className="text-xl font-bold text-gray-800">
+                        ChenteTV Manager
+                    </h1>
                 </div>
             </div>
         </nav>

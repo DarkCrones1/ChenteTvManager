@@ -3,6 +3,6 @@ import Dashboard from "./components/Dashboad";
 
 export const AppRoutes = () => (
     <BrowserRouter>
-        <Dashboard />
+        <Dashboard/>
     </BrowserRouter>
 );

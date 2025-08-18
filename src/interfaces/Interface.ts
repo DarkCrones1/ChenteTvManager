@@ -1,6 +1,29 @@
 // Interfaces Response DTOs for the application
 // These interfaces define the structure of the data returned by the API endpoints.
 
+export interface APIResponse<T> {
+    Data: T;
+    Message: string;
+    Meta: Meta;
+}
+
+export interface Data<T> {
+    Data: T;
+}
+
+export interface Meta {
+    TotalCount: number;
+    PageSize: number;
+    CurrentPage: number;
+    TotalPages: number;
+    HasNextPage: boolean;
+    HasPreviousPage: boolean;
+    NextPageUrl: string;
+    PreviousPageUrl: string;
+    NextPageNumber: number;
+    PreviousPageNumber: number;
+}
+
 export interface BaseCatalogResponseDto {
     Id: number;
     Name: string;
@@ -9,17 +32,24 @@ export interface BaseCatalogResponseDto {
     IsActive: boolean;
 }
 
-export interface CustomerResponseDto {
+export interface ClientResponseDto {
     Id: number;
     FirstName: string;
     MiddleName: string;
     LastName: string;
-    PhoneNumber: string;
+    CellPhone: string;
     Phone?: string,
     Gender: number,
     GenderName?: string,
     BirthDate: Date;
     IsActive: boolean;
+    FullName?: string;
+}
+
+export interface ClientDetailResponseDto extends ClientResponseDto {
+    Billing: BillingresponseDto[];
+    Subscription: SubscriptionResponseDto[];
+    Payment: PaymentResponseDto[];
 }
 
 export interface PlatformresponseDto extends BaseCatalogResponseDto { }
@@ -34,8 +64,8 @@ export interface ServiceResponseDto extends BaseCatalogResponseDto {
 export interface SubscriptionResponseDto {
     Id: number;
     Code: string;
-    CustomerId: number;
-    CustomerFullName?: string;
+    ClientId: number;
+    ClientFullName?: string;
     ServiceId: number;
     ServiceName?: string;
     StartDate: Date;
@@ -45,28 +75,30 @@ export interface SubscriptionResponseDto {
 
 export interface PaymentResponseDto {
     Id: number;
+    Code: string;
     BillingId: number;
+    BillingCode?: string;
     SubscriptionId: number;
-    paymntDate: Date;
+    PaymentDate: Date;
     Amount: number;
 }
 
 export interface BillingresponseDto {
     Id: number;
-    code: string;
-    subscriptionId: number;
-    amount: number;
-    outstandingbalance: number;
-    total: number;
-    billingDate: Date;
-    duedate: Date;
-    status: number;
-    statusName?: string;
+    Code: string;
+    SubscriptionId: number;
+    Amount: number;
+    Outstandingbalance: number;
+    Total: number;
+    BillingDate: Date;
+    DueDate: Date;
+    Status: number;
+    StatusName?: string;
 }
 
 export interface BillingDetailResponseDto extends BillingresponseDto {
-    customerresponseDto: CustomerResponseDto;
-    paymentresponseDto: PaymentResponseDto[];
+    Client: ClientResponseDto;
+    payment: PaymentResponseDto[];
 }
 
 // interfaces create DTOs for the application
@@ -80,7 +112,7 @@ export interface BaseCatalogCreateRequestDto {
 
 }
 
-export interface CustomerCreateRequestDto {
+export interface ClientCreateRequestDto {
     FirstName: string;
     MiddleName?: string;
     LastName: string;
@@ -105,6 +137,6 @@ export interface ServiceCreateRequestDto extends BaseCatalogCreateRequestDto {
 }
 
 export interface SubscripcionCreateREquestDto {
-    CustomerId: number;
+    ClientId: number;
     ServiceId: number;
 }
