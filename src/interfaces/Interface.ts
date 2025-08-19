@@ -44,6 +44,8 @@ export interface ClientResponseDto {
     BirthDate: Date;
     IsActive: boolean;
     FullName?: string;
+    LastBillingStatus: number;
+    LastBillingStatusName?: string;
 }
 
 export interface ClientDetailResponseDto extends ClientResponseDto {
@@ -107,9 +109,6 @@ export interface BillingDetailResponseDto extends BillingresponseDto {
 export interface BaseCatalogCreateRequestDto {
     Name: string;
     Description: string;
-    Status: string;
-    IsActive: boolean;
-
 }
 
 export interface ClientCreateRequestDto {

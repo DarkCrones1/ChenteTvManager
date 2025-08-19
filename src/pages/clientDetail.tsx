@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { getDataDetail } from "../hooks/getDataDetail";
 import type { ClientDetailResponseDto } from "../interfaces/Interface";
+import NotFoundPage from "./notFound";
 
 const ClientDetailPage = () => {
     const params = useParams<{ id: string }>();
@@ -39,21 +40,41 @@ const ClientDetailPage = () => {
         return <p className="text-white p-4">Cargando clientes...</p>;
     }
 
+    if (!client) {
+        return <NotFoundPage />;
+    }
+
     return (
         <div>
             {client ? (
-                <div className="bg-gray-800 p-6">
-                    <p className="text-white mb-2">
-                        <strong>Nombre:</strong>{" "}
-                        {client.FullName ?? `${client.FirstName} ${client.LastName}`}
-                    </p>
-                    <p className="text-white mb-2">
-                        <strong>Teléfono:</strong> {client.CellPhone}
-                    </p>
-                    <p className="text-white mb-2">
-                        <strong>Género:</strong> {client.Gender}
-                    </p>
+                <div className="bg-gray-800 p-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <p className="text-white">
+                            <strong>Nombre:</strong>{" "}
+                            {client.FullName ?? `${client.FirstName} ${client.LastName}`}
+                        </p>
+                        <p className="text-white">
+                            <strong>Teléfono:</strong> {client.CellPhone}
+                        </p>
+                        <p className="text-white">
+                            <strong>Fecha de Nacimiento:</strong>{" "}
+                            {new Date(client.BirthDate).toLocaleDateString()}
+                        </p>
+                        <p className="text-white">
+                            <strong>Estado:</strong> {client.IsActive ? "Activo" : "Inactivo"}
+                        </p>
+                        <p className="text-white">
+                            <strong>Género:</strong> {client.GenderName}
+                        </p>
+                        <Link
+                            to={`/client`}
+                            className="text-blue-500 hover:underline"
+                        >
+                            Atras
+                        </Link>
+                    </div>
                 </div>
+
             ) : (
                 <p className="text-white p-4">No se encontró el cliente.</p>
             )}
@@ -87,17 +108,17 @@ const ClientDetailPage = () => {
 
                 <div className="border-t border-gray-200 dark:border-gray-600 min-h-105 max-h-screen">
                     {client?.Billing.map((billing) => (
-                        <div className={`${activeTab === "billing" ? "block" : "hidden"} p-4 md:p-8`}>
+                        <div className={`${activeTab === "billing" ? "block" : "hidden"} p-4 md:p-8`} key={billing.Id}>
                             <h1 className="grid max-w-screen-xl grid-cols-2 gap-8 p-4 mx-auto text-gray-900 sm:grid-cols-3 xl:grid-cols-6 dark:text-white sm:p-8">Recibos</h1>
                         </div>
                     ))}
                     {client?.Payment.map((payment) => (
-                        <div className={`${activeTab === "payment" ? "block" : "hidden"} p-4 md:p-8`}>
+                        <div className={`${activeTab === "payment" ? "block" : "hidden"} p-4 md:p-8`} key={payment.Id}>
                             <h1 className="grid max-w-screen-xl grid-cols-2 gap-8 p-4 mx-auto text-gray-900 sm:grid-cols-3 xl:grid-cols-6 dark:text-white sm:p-8">Pagos</h1>
                         </div>
                     ))}
                     {client?.Subscription.map((subscription) => (
-                        <div className={`${activeTab === "subscription" ? "block" : "hidden"} p-4 md:p-8`}>
+                        <div className={`${activeTab === "subscription" ? "block" : "hidden"} p-4 md:p-8`} key={subscription.Id}>
                             <h1 className="grid max-w-screen-xl grid-cols-2 gap-8 p-4 mx-auto text-gray-900 sm:grid-cols-3 xl:grid-cols-6 dark:text-white sm:p-8">Subscripción</h1>
                         </div>
                     ))}

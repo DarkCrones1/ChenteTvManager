@@ -2,10 +2,25 @@ import { useEffect, useState } from "react";
 import { getData } from "../hooks/getData";
 import type { ClientResponseDto } from "../interfaces/Interface";
 import { Link } from "react-router-dom";
+import ModalDelete from "../components/ModalDelete";
 
 const ClientPage = () => {
     const [clients, setClients] = useState<ClientResponseDto[]>([]);
     const [loading, setLoading] = useState(true);
+
+    const [isOpen, setIsOpen] = useState(false);
+    const [clienttoDelete, setclienttoDelete] = useState<{ id: number; name: string } | null>(null);
+
+
+    const openModal = (item: { id: number; name: string }) => {
+        setclienttoDelete(item);
+        setIsOpen(true);
+    };
+    const closeModal = () => {
+        setIsOpen(false);
+        setclienttoDelete(null);
+    };
+
 
     useEffect(() => {
         const fetClients = async () => {
@@ -53,10 +68,10 @@ const ClientPage = () => {
                                 Teléfono
                             </th>
                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Género
+                                Estado
                             </th>
                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Estado
+                                Ultimo Recibo
                             </th>
                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                                 Acciones
@@ -84,16 +99,29 @@ const ClientPage = () => {
                                         {c.CellPhone ?? c.Phone ?? "—"}
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                        {c.GenderName ?? "—"}
+                                        {c.IsActive ? "Activo" : "Inactivo"}
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                        {c.IsActive ? "Activo" : "Inactivo"}
+                                        {c.LastBillingStatusName ? c.LastBillingStatusName : "Sin recibo"}
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                                         <div className="flex space-x-3">
-                                            <button className="text-indigo-400 hover:text-indigo-300">Editar</button>
-                                            <Link to={`/client/${c.Id}`} key={c.Id} className="text-indigo-400 hover:text-indigo-300">Detalles</Link>
-                                            <button className="text-indigo-400 hover:text-indigo-300">Eliminar</button>
+                                            <button className="text-indigo-400 hover:text-indigo-300">✏</button>
+                                            <Link to={`/platform/${c.Id}`} key={c.Id} className="text-indigo-400 hover:text-indigo-300">🔍</Link>
+                                            <button
+                                                onClick={() => openModal({ id: c.Id, name: c.FirstName })}
+                                                className="text-indigo-400 hover:text-indigo-300 mr-2"
+                                            >
+                                                🗑
+                                            </button>
+                                            {isOpen && clienttoDelete && (
+                                                <ModalDelete
+                                                    isOpen={isOpen}
+                                                    closeModal={closeModal}
+                                                    item={clienttoDelete}
+                                                    entity="client"
+                                                />
+                                            )}
                                         </div>
                                     </td>
                                 </tr>

@@ -10,6 +10,7 @@ export const getDataDetail = async <T>(entity: string, id: string): Promise<T> =
         }
 
         const data: APIResponse<T> = await response.json();
+
         return data.Data;
     } catch (error) {
         console.error("Error al obtener datos:", error);

@@ -9,6 +9,7 @@ import LayoutPublic from "../layout/LayoutPublic";
 import NotFoundPage from "../pages/notFound";
 import HomePage from "../pages/home";
 import ClientDetailPage from "../pages/clientDetail";
+import PlatformDetalPage from "../pages/platformDetail";
 
 
 const Dashboard = () => {
@@ -17,10 +18,11 @@ const Dashboard = () => {
             <Route path="/" element={<LayoutPublic />} >
                 <Route index element={<HomePage />} />
                 <Route path="/client" element={<ClientPage />} />
-                <Route path="/client/:id" element={<ClientDetailPage/>}/>
+                <Route path="/client/:id" element={<ClientDetailPage />} />
                 <Route path="/billing" element={<BillingPage />} />
                 <Route path="/payment" element={<PaymentPage />} />
                 <Route path="/platform" element={<PlatformPage />} />
+                <Route path="/platform/:id" element={<PlatformDetalPage />} />
                 <Route path="/service" element={<ServicePage />} />
                 <Route path="/subscription" element={<SubscriptionPage />} />
                 <Route path="*" element={<NotFoundPage />} />
