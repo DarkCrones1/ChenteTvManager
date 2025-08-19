@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getData } from "../hooks/getData";
+import { getData } from "../utils/getData";
 import type { ClientResponseDto } from "../interfaces/Interface";
 import { Link } from "react-router-dom";
 import ModalDelete from "../components/ModalDelete";

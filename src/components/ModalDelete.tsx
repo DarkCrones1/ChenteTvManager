@@ -1,15 +1,30 @@
+import { deleteData } from "../utils/deleteData";
+
 type ModalDeleteProps = {
     isOpen: boolean;
     closeModal: () => void;
     item: { id: number; name: string };
     entity: string
+    onDeleteSuccess?: () => void;
 };
 
-export default function ModalDelete({ isOpen, closeModal, item, entity }: ModalDeleteProps) {
+export default function ModalDelete({ isOpen, closeModal, item, entity, onDeleteSuccess }: ModalDeleteProps) {
     if (!isOpen) return null;
 
+    const onSubmit = async () => {
+        try {
+            await deleteData(item.id, entity);
+            if (onDeleteSuccess) {
+                onDeleteSuccess();
+            }
+        } catch (error) {
+            console.error("Error al eliminar:", error);
+        }
+        closeModal();
+    }
+
     return (
-        <div className="fixed top-0 left-0 right-0 bottom-0 z-50 flex justify-center items-center bg-black/50">
+        <div className="fixed top-0 left-0 right-0 bottom-0 z-50 flex justify-center items-center bg-black/25">
             <div className="bg-white rounded-lg shadow p-6 max-w-md w-full">
                 <h3 className="text-lg font-semibold mb-4">
                     Estás seguro que quieres eliminar <strong>{item.name}</strong>?
@@ -23,11 +38,7 @@ export default function ModalDelete({ isOpen, closeModal, item, entity }: ModalD
                         No, cancelar
                     </button>
                     <button
-                    key={`delete-${item.id}`}
-                        onClick={() => {
-                            console.log("Deleting item:", item, entity);
-                            closeModal();
-                        }}
+                        onClick={onSubmit}
                         className="py-2 px-4 bg-red-600 text-white rounded hover:bg-red-800"
                     >
                         Si, Eliminar

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getDataDetail } from "../hooks/getDataDetail";
+import { getDataDetail } from "../utils/getDataDetail";
 import type { ClientDetailResponseDto } from "../interfaces/Interface";
 import NotFoundPage from "./notFound";
 

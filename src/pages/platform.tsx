@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { getData } from "../hooks/getData";
+import { getData } from "../utils/getData";
 import type { PlatformresponseDto } from "../interfaces/Interface";
 import { Link } from "react-router-dom";
 import ModalDelete from "../components/ModalDelete";
+import ModalBaseCatalogCreate from "../components/ModalBaseCatalogCreate";
+
 
 const PlatformPage = () => {
     const [platform, setPlatform] = useState<PlatformresponseDto[]>([]);
@@ -19,6 +21,12 @@ const PlatformPage = () => {
         setIsOpen(false);
         setPlatformtoDelete(null);
     };
+
+    const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+    const openCreateModal = () => setIsCreateOpen(true);
+    const closeCreateModal = () => setIsCreateOpen(false);
+
 
 
     useEffect(() => {
@@ -51,9 +59,13 @@ const PlatformPage = () => {
                         Lista de todas las plataformas registrados en el sistema.
                     </p>
                 </div>
-                <button className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600">
+                <button
+                    onClick={openCreateModal}
+                    className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
+                >
                     Agregar plataforma
                 </button>
+
             </div>
 
             <div className="flex-1 overflow-hidden border border-gray-700 rounded-lg">
@@ -107,14 +119,7 @@ const PlatformPage = () => {
                                             >
                                                 🗑
                                             </button>
-                                            {isOpen && platformtoDelete && (
-                                                <ModalDelete
-                                                    isOpen={isOpen}
-                                                    closeModal={closeModal}
-                                                    item={platformtoDelete}
-                                                    entity="platform"
-                                                />
-                                            )}
+
                                         </div>
                                     </td>
                                 </tr>
@@ -123,6 +128,30 @@ const PlatformPage = () => {
                     </tbody>
                 </table>
             </div>
+            {isOpen && platformtoDelete && (
+                <ModalDelete
+                    isOpen={isOpen}
+                    closeModal={closeModal}
+                    item={platformtoDelete}
+                    entity="platform"
+                    onDeleteSuccess={() => {
+                        getData<PlatformresponseDto[]>("platform").then(setPlatform);
+                        closeModal();
+                    }}
+                />
+            )}
+            {isCreateOpen && (
+                <ModalBaseCatalogCreate
+                    entity="platform"
+                    onSubmitSuccess={() => {
+                        // recargar lista
+                        getData<PlatformresponseDto[]>("platform").then(setPlatform);
+                        closeCreateModal();
+                    }}
+                    onClose={closeCreateModal}
+                />
+            )}
+
         </div>
 
     );
