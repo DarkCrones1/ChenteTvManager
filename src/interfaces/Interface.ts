@@ -54,13 +54,18 @@ export interface ClientDetailResponseDto extends ClientResponseDto {
     Payment: PaymentResponseDto[];
 }
 
-export interface PlatformresponseDto extends BaseCatalogResponseDto { }
+export interface PlatformResponseDto extends BaseCatalogResponseDto { }
 
 export interface ServiceResponseDto extends BaseCatalogResponseDto {
     TVCount: number;
     MonthlyPrice: number;
     PlatformId: number;
     PlatformName?: string;
+}
+
+export interface ServiceDetailResponseDto extends ServiceResponseDto {
+    Platform: PlatformResponseDto;
+    Subscription: SubscriptionResponseDto[];
 }
 
 export interface SubscriptionResponseDto {
@@ -72,7 +77,7 @@ export interface SubscriptionResponseDto {
     ServiceName?: string;
     StartDate: Date;
     EndDate: Date;
-    IsActive: boolean;
+    IsCanceled: boolean;
 }
 
 export interface PaymentResponseDto {
@@ -133,6 +138,7 @@ export interface ServiceCreateRequestDto extends BaseCatalogCreateRequestDto {
     TVCount: number;
     MonthlyPrice: number;
     PlatformId: number;
+    PlatformName?: string;
 }
 
 export interface SubscripcionCreateREquestDto {

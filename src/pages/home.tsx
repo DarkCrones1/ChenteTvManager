@@ -8,7 +8,7 @@ const HomePage = () => {
           Bienvenido, Chente
         </h1>
         <p className="mb-6 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 lg:px-48 dark:text-gray-400">
-          Este es tu panel de gestión de <span className="font-semibold">ChenteTV</span>.
+          Este es tu panel de gestión de <span className="font-semibold">ChentTV</span>.
         </p>
         <p className="mb-8 text-md font-normal text-gray-600 sm:px-8 lg:px-32 dark:text-gray-300">
           Aquí podrás administrar tus clientes, servicios y más. Explora las secciones del menú para comenzar.

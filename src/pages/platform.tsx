@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { getData } from "../utils/getData";
-import type { PlatformresponseDto } from "../interfaces/Interface";
+import type { PlatformResponseDto } from "../interfaces/Interface";
 import { Link } from "react-router-dom";
 import ModalDelete from "../components/ModalDelete";
-import ModalBaseCatalogCreate from "../components/ModalBaseCatalogCreate";
+import ModalCreateBaseCatalog from "../components/ModalCreateBaseCatalog";
 
 
 const PlatformPage = () => {
-    const [platform, setPlatform] = useState<PlatformresponseDto[]>([]);
+    const [platform, setPlatform] = useState<PlatformResponseDto[]>([]);
     const [loading, setLoading] = useState(true);
 
     const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +32,7 @@ const PlatformPage = () => {
     useEffect(() => {
         const fetchPlatforms = async () => {
             try {
-                const data = await getData<PlatformresponseDto[]>(
+                const data = await getData<PlatformResponseDto[]>(
                     "platform"
                 );
                 setPlatform(data);
@@ -51,7 +51,7 @@ const PlatformPage = () => {
     }
 
     return (
-        <div className="min-h-154 w-full bg-gray-900 p-6 flex flex-col">
+        <div className="h-[calc(100vh-120px)] w-full bg-gray-900 p-6 flex flex-col">
             <div className="flex items-center justify-between mb-4">
                 <div>
                     <h2 className="text-lg font-semibold text-white">Plataformas</h2>
@@ -69,64 +69,75 @@ const PlatformPage = () => {
             </div>
 
             <div className="flex-1 overflow-hidden border border-gray-700 rounded-lg">
-                <table className="w-full h-full divide-y divide-gray-700">
-                    <thead className="bg-gray-800">
-                        <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Nombre
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Descripción
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Estado
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Acciones
-                            </th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-700 bg-gray-900">
-                        {platform.length === 0 ? (
-                            <tr>
-                                <td
-                                    colSpan={5}
-                                    className="px-6 py-4 text-center text-gray-400"
-                                >
-                                    No hay clientes registrados
-                                </td>
-                            </tr>
-                        ) : (
-                            platform.map((p) => (
-                                <tr key={p.Id}>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                                        {p.Name}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                        {p.Description ?? p.Description ?? "—"}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                        {p.Status ?? p.Status ?? "—"}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm">
-                                        <div className="flex space-x-3">
-                                            <button className="text-indigo-400 hover:text-indigo-300">✏</button>
-                                            <Link to={`/platform/${p.Id}`} key={p.Id} className="text-indigo-400 hover:text-indigo-300">🔍</Link>
-                                            <button
-                                                onClick={() => openModal({ id: p.Id, name: p.Name })}
-                                                className="text-indigo-400 hover:text-indigo-300 mr-2"
-                                            >
-                                                🗑
-                                            </button>
+                <div className="h-full overflow-y-auto">
+                    <table className="w-full table-fixed divide-y divide-gray-700">
 
-                                        </div>
+                        <colgroup>
+                            <col className="w-[20%]" />
+                            <col className="w-[55%]" />
+                            <col className="w-[10%]" />
+                            <col className="w-[15%]" />
+
+                        </colgroup>
+
+                        <thead className="bg-gray-800 sticky top-0 z-10">
+                            <tr>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Nombre
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Descripción
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Estado
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Acciones
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody className="bg-gray-900 divide-y divide-gray-800">
+                            {platform.length === 0 ? (
+                                <tr>
+                                    <td
+                                        colSpan={5}
+                                        className="px-6 py-4 text-center text-gray-400"
+                                    >
+                                        No hay clientes registrados
                                     </td>
                                 </tr>
-                            ))
-                        )}
-                    </tbody>
-                </table>
+                            ) : (
+                                platform.map((p) => (
+                                    <tr key={p.Id}>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                            {p.Name}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                                            {p.Description ?? p.Description ?? "—"}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                                            {p.Status ?? p.Status ?? "—"}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm">
+                                            <div className="flex space-x-3">
+                                                <button className="text-indigo-400 hover:text-indigo-300">✏</button>
+                                                {/* <Link to={`/platform/${p.Id}`} key={p.Id} className="text-indigo-400 hover:text-indigo-300">🔍</Link> */}
+                                                <button
+                                                    onClick={() => openModal({ id: p.Id, name: p.Name })}
+                                                    className="text-indigo-400 hover:text-indigo-300 mr-2"
+                                                >
+                                                    🗑
+                                                </button>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </div>
             {isOpen && platformtoDelete && (
                 <ModalDelete
@@ -135,17 +146,17 @@ const PlatformPage = () => {
                     item={platformtoDelete}
                     entity="platform"
                     onDeleteSuccess={() => {
-                        getData<PlatformresponseDto[]>("platform").then(setPlatform);
+                        getData<PlatformResponseDto[]>("platform").then(setPlatform);
                         closeModal();
                     }}
                 />
             )}
             {isCreateOpen && (
-                <ModalBaseCatalogCreate
+                <ModalCreateBaseCatalog
                     entity="platform"
                     onSubmitSuccess={() => {
                         // recargar lista
-                        getData<PlatformresponseDto[]>("platform").then(setPlatform);
+                        getData<PlatformResponseDto[]>("platform").then(setPlatform);
                         closeCreateModal();
                     }}
                     onClose={closeCreateModal}

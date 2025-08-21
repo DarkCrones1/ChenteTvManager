@@ -10,6 +10,7 @@ import NotFoundPage from "../pages/notFound";
 import HomePage from "../pages/home";
 import ClientDetailPage from "../pages/clientDetail";
 import PlatformDetalPage from "../pages/platformDetail";
+import ServiceDetailPage from "../pages/servicesDetail";
 
 
 const Dashboard = () => {
@@ -24,7 +25,9 @@ const Dashboard = () => {
                 <Route path="/platform" element={<PlatformPage />} />
                 <Route path="/platform/:id" element={<PlatformDetalPage />} />
                 <Route path="/service" element={<ServicePage />} />
+                <Route path="/service/:id" element={<ServiceDetailPage />} />
                 <Route path="/subscription" element={<SubscriptionPage />} />
+                <Route path="/subscription:id" element={<SubscriptionPage />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Route>
         </Routes>

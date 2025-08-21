@@ -26,7 +26,7 @@ const ClientPage = () => {
         const fetClients = async () => {
             try {
                 const data = await getData<ClientResponseDto[]>(
-                    "Client"
+                    "client"
                 );
                 setClients(data);
             } catch (error) {
@@ -44,7 +44,8 @@ const ClientPage = () => {
     }
 
     return (
-        <div className="min-h-154 w-full bg-gray-900 p-6 flex flex-col">
+        <div className="h-[calc(100vh-120px)] w-full bg-gray-900 p-6 flex flex-col">
+            {/* Header */}
             <div className="flex items-center justify-between mb-4">
                 <div>
                     <h2 className="text-lg font-semibold text-white">Clientes</h2>
@@ -57,82 +58,96 @@ const ClientPage = () => {
                 </button>
             </div>
 
+            {/* Tabla con header sticky y body scrollable */}
             <div className="flex-1 overflow-hidden border border-gray-700 rounded-lg">
-                <table className="w-full h-full divide-y divide-gray-700">
-                    <thead className="bg-gray-800">
-                        <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Nombre
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Teléfono
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Estado
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Ultimo Recibo
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                Acciones
-                            </th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-700 bg-gray-900">
-                        {clients.length === 0 ? (
+                <div className="h-full overflow-y-auto">
+                    <table className="w-full table-fixed divide-y divide-gray-700">
+                        {/* Opcional: fija anchos para evitar brincos */}
+                        <colgroup>
+                            <col className="w-[32%]" />
+                            <col className="w-[20%]" />
+                            <col className="w-[14%]" />
+                            <col className="w-[20%]" />
+                            <col className="w-[14%]" />
+                        </colgroup>
+
+                        <thead className="bg-gray-800 sticky top-0 z-10">
                             <tr>
-                                <td
-                                    colSpan={5}
-                                    className="px-6 py-4 text-center text-gray-400"
-                                >
-                                    No hay clientes registrados
-                                </td>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Nombre
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Teléfono
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Estado
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Último Recibo
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                    Acciones
+                                </th>
                             </tr>
-                        ) : (
-                            clients.map((c) => (
-                                <tr key={c.Id}>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                                        {c.FullName ?? `${c.FirstName} ${c.LastName}`}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                        {c.CellPhone ?? c.Phone ?? "—"}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                        {c.IsActive ? "Activo" : "Inactivo"}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                        {c.LastBillingStatusName ? c.LastBillingStatusName : "Sin recibo"}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm">
-                                        <div className="flex space-x-3">
-                                            <button className="text-indigo-400 hover:text-indigo-300">✏</button>
-                                            <Link to={`/platform/${c.Id}`} key={c.Id} className="text-indigo-400 hover:text-indigo-300">🔍</Link>
-                                            <button
-                                                onClick={() => openModal({ id: c.Id, name: c.FirstName })}
-                                                className="text-indigo-400 hover:text-indigo-300 mr-2"
-                                            >
-                                                🗑
-                                            </button>
-                                            {isOpen && clienttoDelete && (
-                                                <ModalDelete
-                                                    isOpen={isOpen}
-                                                    closeModal={closeModal}
-                                                    item={clienttoDelete}
-                                                    entity="client"
-                                                />
-                                            )}
-                                        </div>
+                        </thead>
+
+                        <tbody className="bg-gray-900 divide-y divide-gray-800">
+                            {clients.length === 0 ? (
+                                <tr>
+                                    <td colSpan={5} className="px-6 py-4 text-center text-gray-400">
+                                        No hay clientes registrados
                                     </td>
                                 </tr>
-                            ))
-                        )}
-                    </tbody>
-                </table>
+                            ) : (
+                                clients.map((c) => (
+                                    <tr key={c.Id}>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                            {c.FullName ?? `${c.FirstName} ${c.LastName}`}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                                            {c.CellPhone ?? c.Phone ?? "—"}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                                            {c.IsActive ? "Activo" : "Inactivo"}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                                            {c.LastBillingStatusName ? c.LastBillingStatusName : "Sin recibo"}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm">
+                                            <div className="flex items-center gap-3">
+                                                <button className="text-indigo-400 hover:text-indigo-300">✏</button>
+                                                <Link to={`/client/${c.Id}`} className="text-indigo-400 hover:text-indigo-300">🔍</Link>
+                                                <button
+                                                    onClick={() => openModal({ id: c.Id, name: c.FirstName })}
+                                                    className="text-indigo-400 hover:text-indigo-300"
+                                                >
+                                                    🗑
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
 
+            {isOpen && clienttoDelete && (
+                <ModalDelete
+                    isOpen={isOpen}
+                    closeModal={closeModal}
+                    item={clienttoDelete}
+                    entity="client"
+                    onDeleteSuccess={() => {
+                        getData<ClientResponseDto[]>("client").then(setClients);
+                        closeModal();
+                    }}
+                />
+            )}
+        </div>
     );
+
 };
 
 export default ClientPage;

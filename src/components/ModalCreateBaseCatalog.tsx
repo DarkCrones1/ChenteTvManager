@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import type { PlatformCreateRequestDto } from "../interfaces/Interface";
-import { createCatalog } from "../utils/createCatalog";
+import { createData } from "../utils/createData";
 
 interface AddDataProps {
     onSubmitSuccess: () => void;
@@ -8,7 +8,7 @@ interface AddDataProps {
     onClose: () => void;
 }
 
-export default function ModalBaseCatalogCreate({ onSubmitSuccess, entity, onClose }: AddDataProps) {
+export default function ModalCreateBaseCatalog({ onSubmitSuccess, entity, onClose }: AddDataProps) {
 
     const [formData, setFormData] = useState<PlatformCreateRequestDto>({
         Name: "",
@@ -26,7 +26,7 @@ export default function ModalBaseCatalogCreate({ onSubmitSuccess, entity, onClos
     const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         try {
-            await createCatalog(formData, entity);
+            await createData(formData, entity);
             onSubmitSuccess();
         } catch (error) {
             console.error("Error:", error);

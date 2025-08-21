@@ -1,10 +1,8 @@
-import type { BaseCatalogCreateRequestDto } from "../interfaces/Interface";
-
-export async function createCatalog(
-    formData: BaseCatalogCreateRequestDto,
+// createData.ts
+export const createData = async <T>(
+    formData: T,
     entity: string
-): Promise<void> {
-
+): Promise<void> => {
     try {
         const url = import.meta.env.VITE_API_TEST_URL;
         const response = await fetch(`${url}${entity}`, {
@@ -16,9 +14,11 @@ export async function createCatalog(
             body: JSON.stringify(formData),
         });
 
-        if (!response.ok) throw new Error("Error al enviar datos");
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status}`);
+        }
     } catch (error) {
         console.error("Error al enviar datos:", error);
-        throw error; // Lanzar el error para manejarlo fuera de esta función
+        throw error;
     }
-}
+};
