@@ -14,6 +14,7 @@ export const createData = async <T>(
             body: JSON.stringify(formData),
         });
 
+        console.log(`${url}${entity}`)
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }

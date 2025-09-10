@@ -35,13 +35,10 @@ export interface BaseCatalogResponseDto {
 export interface ClientResponseDto {
     Id: number;
     FirstName: string;
-    MiddleName: string;
     LastName: string;
     CellPhone: string;
-    Phone?: string,
     Gender: number,
-    GenderName?: string,
-    BirthDate: Date;
+    GenderName?: string
     IsActive: boolean;
     FullName?: string;
     LastBillingStatus: number;
@@ -49,9 +46,9 @@ export interface ClientResponseDto {
 }
 
 export interface ClientDetailResponseDto extends ClientResponseDto {
-    Billing: BillingresponseDto[];
-    Subscription: SubscriptionResponseDto[];
+    Billing: BillingResponseDto[];
     Payment: PaymentResponseDto[];
+    Subscription: SubscriptionResponseDto[];
 }
 
 export interface PlatformResponseDto extends BaseCatalogResponseDto { }
@@ -72,9 +69,10 @@ export interface SubscriptionResponseDto {
     Id: number;
     Code: string;
     ClientId: number;
-    ClientFullName?: string;
+    ClientFullName: string;
     ServiceId: number;
-    ServiceName?: string;
+    ServiceName: string;
+    MonthInArrow: number,
     StartDate: Date;
     EndDate: Date;
     IsCanceled: boolean;
@@ -90,20 +88,21 @@ export interface PaymentResponseDto {
     Amount: number;
 }
 
-export interface BillingresponseDto {
+export interface BillingResponseDto {
     Id: number;
     Code: string;
     SubscriptionId: number;
     Amount: number;
-    Outstandingbalance: number;
+    OutstandingBalance: number;
     Total: number;
     BillingDate: Date;
     DueDate: Date;
     Status: number;
     StatusName?: string;
+    ClientName: string;
 }
 
-export interface BillingDetailResponseDto extends BillingresponseDto {
+export interface BillingDetailResponseDto extends BillingResponseDto {
     Client: ClientResponseDto;
     payment: PaymentResponseDto[];
 }
@@ -128,7 +127,7 @@ export interface ClientCreateRequestDto {
 
 export interface PaymentCreateRequestDto {
     BillingId: number;
-    SubscriptionId: number;
+    ClientId: number;
     Amount: number;
 }
 
@@ -144,4 +143,20 @@ export interface ServiceCreateRequestDto extends BaseCatalogCreateRequestDto {
 export interface SubscripcionCreateREquestDto {
     ClientId: number;
     ServiceId: number;
+}
+
+// QueryFilters
+
+export interface PaginationControlRequestFilter {
+    PageSize: 15;
+    PageNumber: 1;
+}
+
+export interface BillingQueryFilter extends PaginationControlRequestFilter {
+    BillinMonthCurrently: boolean;
+    ClientName: string,
+    Code: string,
+    BillingDate: Date | null,
+    DueDate: Date,
+    StatusName: string,
 }

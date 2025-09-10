@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { SubscriptionResponseDto } from "../interfaces/Interface";
+import { getData } from "../utils/getData";
 
 const SubscriptionPage = () => {
 
@@ -24,14 +25,41 @@ const SubscriptionPage = () => {
     const openCreateModal = () => setIsCreateOpen(true);
     const closeCreateModal = () => setIsCreateOpen(false);
 
+    const filters = {
+        PageNumber: 1,
+        PageSize: 15
+    }
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const queryFilters = Object.entries(filters).reduce((acc, [key, value]) => {
+                    if (value !== undefined && value !== null) {
+                        acc[key] = value;
+                    }
+                    return acc;
+                }, {} as Record<string, string | number | boolean>);
+                const data = await getData<SubscriptionResponseDto[]>("subscription", queryFilters);
+                setSubscription(data)
+                console.log(data)
+            } catch (error) {
+                console.error("Error al cargar suscripciones:", error);
+            } finally {
+                setLoading(false);
+            }
+
+        }
+        fetchData()
+    }, []);
+
     return (
         <div className="h-[calc(100vh-120px)] w-full bg-gray-900 p-6 flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
                 <div>
-                    <h2 className="text-lg font-semibold text-white">Subscripciones</h2>
+                    <h2 className="text-lg font-semibold text-white">Suscripciones</h2>
                     <p className="text-sm text-gray-400">
-                        Lista de todos las Subscripciones registradas en el sistema.
+                        Lista de todos las Suscripciones registradas en el sistema.
                     </p>
                 </div>
                 <button
@@ -49,10 +77,10 @@ const SubscriptionPage = () => {
                         {/* Opcional: definir anchos de columnas */}
                         <colgroup>
                             <col className="w-[18%]" />
-                            <col className="w-[22%]" />
-                            <col className="w-[10%]" />
-                            <col className="w-[15%]" />
-                            <col className="w-[15%]" />
+                            <col className="w-[24%]" />
+                            <col className="w-[12%]" />
+                            <col className="w-[12%]" />
+                            <col className="w-[12%]" />
                             <col className="w-[10%]" />
                             <col className="w-[10%]" />
                         </colgroup>
@@ -60,22 +88,22 @@ const SubscriptionPage = () => {
                         <thead className="bg-gray-800 sticky top-0 z-10">
                             <tr>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                    Nombre
+                                    Cliente
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                    Descripción
+                                    Código
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                    # TVs
+                                    Servicio
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                    Costo Mensual
+                                    Fecha Inicio
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                    Plataforma
+                                    Fecha Fin
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                                    Estado
+                                    Suscripción
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                                     Acciones
@@ -94,22 +122,22 @@ const SubscriptionPage = () => {
                                 subscription.map((s) => (
                                     <tr key={s.Id}>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                                            {s.Name}
+                                            {s.ClientFullName}
                                         </td>
                                         <td className="px-6 py-4 whitespace-normal break-words text-sm text-gray-300">
-                                            {s.Description ?? "—"}
+                                            {s.Code ?? "—"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                                            {s.TVCount}
+                                            {s.ServiceName}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                                            {s.MonthlyPrice}
+                                            {new Date(s.StartDate).toLocaleDateString()}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                                            {s.PlatformName ?? "—"}
+                                            {new Date(s.EndDate).toLocaleDateString()}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {s.Status ?? "—"}
+                                            {s.IsCanceled ? "Cancelada 🔴" : "Activa 🟢"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex items-center gap-3">
@@ -121,7 +149,7 @@ const SubscriptionPage = () => {
                                                     🔍
                                                 </Link>
                                                 <button
-                                                    onClick={() => openModal({ id: s.Id, name: s.Name })}
+                                                    onClick={() => openModal({ id: s.Id, name: s.ServiceName })}
                                                     className="text-indigo-400 hover:text-indigo-300"
                                                 >
                                                     🗑

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getData } from "../utils/getData";
 import type { PlatformResponseDto } from "../interfaces/Interface";
-import { Link } from "react-router-dom";
 import ModalDelete from "../components/ModalDelete";
 import ModalCreateBaseCatalog from "../components/ModalCreateBaseCatalog";
 
@@ -121,11 +120,11 @@ const PlatformPage = () => {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex space-x-3">
-                                                <button className="text-indigo-400 hover:text-indigo-300">✏</button>
+                                                <button className="text-indigo-400 hover:text-indigo-300 cursor-pointer">✏</button>
                                                 {/* <Link to={`/platform/${p.Id}`} key={p.Id} className="text-indigo-400 hover:text-indigo-300">🔍</Link> */}
                                                 <button
                                                     onClick={() => openModal({ id: p.Id, name: p.Name })}
-                                                    className="text-indigo-400 hover:text-indigo-300 mr-2"
+                                                    className="text-indigo-400 hover:text-indigo-300 mr-2 cursor-pointer"
                                                 >
                                                     🗑
                                                 </button>

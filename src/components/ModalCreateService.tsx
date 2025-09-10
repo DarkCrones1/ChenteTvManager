@@ -57,7 +57,6 @@ export default function ModalCreateService({ onSubmitSuccess, entity, onClose }:
         e.preventDefault();
         try {
             await createData(formData, entity);
-            console.log(formData);
             onSubmitSuccess();
         } catch (error) {
             console.error("Error:", error);

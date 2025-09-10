@@ -1,19 +1,35 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getDataDetail } from "../utils/getDataDetail";
-import type { ClientDetailResponseDto } from "../interfaces/Interface";
+import type { BillingResponseDto, ClientDetailResponseDto, PaymentResponseDto, SubscriptionResponseDto } from "../interfaces/Interface";
 import NotFoundPage from "./notFound";
+import ModalCreateClientPay from "../components/MoldalCreateClientPay";
+import { getData } from "../utils/getData";
 
 const ClientDetailPage = () => {
     const params = useParams<{ id: string }>();
     const [client, setClient] = useState<ClientDetailResponseDto | null>(null);
     const [loading, setLoading] = useState(true);
 
-    // Estados para secciones colapsables
-    const [showBilling, setShowBilling] = useState(false);
-    const [showSubscription, setShowSubscription] = useState(false);
-    const [showPayment, setShowPayment] = useState(false);
+    const [billing, setBilling] = useState<BillingResponseDto[] | null>([]);
+    const [payment, setPayment] = useState<PaymentResponseDto[] | null>([]);
+    const [subscriptions, setSubscriptions] = useState<SubscriptionResponseDto[] | null>([]);
+
     const [activeTab, setActiveTab] = useState("billing");
+
+    const [isPaymentOpen, setIsPaymentOpen] = useState(false);
+    const [itemPayment, setItemPayment] = useState<{ billId: number; clientId: number } | null>(null);
+
+    const openPaymentModal = (item: { billId: number, clientId: number }) => {
+        setItemPayment(item);
+        setIsPaymentOpen(true);
+    }
+
+    const closePaymentModal = () => {
+
+        setIsPaymentOpen(false);
+        setItemPayment(null);
+    }
 
     useEffect(() => {
         const fetchData = async () => {
@@ -26,7 +42,9 @@ const ClientDetailPage = () => {
                     params.id
                 );
                 setClient(data);
-                console.log("Cliente obtenido:", data);
+                setBilling(data.Billing);
+                setPayment(data.Payment)
+                setSubscriptions(data.Subscription)
             } catch (error) {
                 console.error("Error al cargar cliente:", error);
             } finally {
@@ -57,14 +75,14 @@ const ClientDetailPage = () => {
                                 </strong>
                             </p>
                             <p className="text-white">
-                                <strong>Teléfono:</strong>{" "}
-                                <strong className="text-indigo-400">{client.CellPhone}</strong>
+                                <strong>Meses Servicio:</strong>{" "}
+                                <strong className="text-indigo-400">
+                                    {subscriptions && subscriptions.length > 0 ? subscriptions[0].MonthInArrow : "-"}
+                                </strong>
                             </p>
                             <p className="text-white">
-                                <strong>Fecha de Nacimiento:</strong>{" "}
-                                <strong className="text-indigo-400">
-                                    {new Date(client.BirthDate).toLocaleDateString()}
-                                </strong>
+                                <strong>Teléfono:</strong>{" "}
+                                <strong className="text-indigo-400">{client.CellPhone}</strong>
                             </p>
                             <p className="text-white">
                                 <strong>Estado:</strong>{" "}
@@ -100,8 +118,8 @@ const ClientDetailPage = () => {
                         <button
                             onClick={() => setActiveTab("billing")}
                             className={`inline-block w-full p-4 ${activeTab === "billing"
-                                    ? "bg-gray-50 dark:bg-gray-700"
-                                    : "hover:bg-gray-100 dark:hover:bg-gray-600"
+                                ? "bg-gray-50 dark:bg-gray-700"
+                                : "hover:bg-gray-100 dark:hover:bg-gray-600"
                                 }`}
                         >
                             Recibos
@@ -111,8 +129,8 @@ const ClientDetailPage = () => {
                         <button
                             onClick={() => setActiveTab("payment")}
                             className={`inline-block w-full p-4 ${activeTab === "payment"
-                                    ? "bg-gray-50 dark:bg-gray-700"
-                                    : "hover:bg-gray-100 dark:hover:bg-gray-600"
+                                ? "bg-gray-50 dark:bg-gray-700"
+                                : "hover:bg-gray-100 dark:hover:bg-gray-600"
                                 }`}
                         >
                             Pagos
@@ -122,8 +140,8 @@ const ClientDetailPage = () => {
                         <button
                             onClick={() => setActiveTab("subscription")}
                             className={`inline-block w-full p-4 ${activeTab === "subscription"
-                                    ? "bg-gray-50 dark:bg-gray-700"
-                                    : "hover:bg-gray-100 dark:hover:bg-gray-600"
+                                ? "bg-gray-50 dark:bg-gray-700"
+                                : "hover:bg-gray-100 dark:hover:bg-gray-600"
                                 }`}
                         >
                             Subscripción
@@ -133,37 +151,196 @@ const ClientDetailPage = () => {
 
                 {/* Contenido scrollable */}
                 <div className="flex-1 border-t border-gray-200 dark:border-gray-600 overflow-y-auto">
-                    {client?.Billing.map((billing) => (
-                        <div
-                            className={`${activeTab === "billing" ? "block" : "hidden"
-                                } p-4 md:p-8`}
-                            key={billing.Id}
-                        >
-                            <h1 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-                                Recibos
-                            </h1>
-                            {/* Aquí puedes mapear la info de billing */}
-                        </div>
-                    ))}
+                    <div
+                        className={`${activeTab === "billing" ? "block" : "hidden"
+                            } p-4 md:p-8`}
+                    >
+                        <div className="flex-1 overflow-hidden border border-gray-700 rounded-lg">
+                            <div className="h-full overflow-y-auto">
+                                <table className="w-full table-fixed divide-y divide-gray-700">
+                                    <colgroup>
+                                        <col className="w-[25%]" />
+                                        <col className="w-[5%]" />
+                                        <col className="w-[7%]" />
+                                        <col className="w-[5%]" />
+                                        <col className="w-[14%]" />
+                                        <col className="w-[14%]" />
+                                        <col className="w-[12%]" />
+                                        <col className="w-[18%]" />
+                                    </colgroup>
 
-                    {client?.Payment.map((payment) => (
-                        <div
-                            className={`${activeTab === "payment" ? "block" : "hidden"
-                                } p-4 md:p-8`}
-                            key={payment.Id}
-                        >
-                            <h1 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-                                Pagos
-                            </h1>
-                            {/* Aquí puedes mapear la info de payment */}
+                                    {/* Header con filtros */}
+                                    <thead className="bg-gray-800 sticky top-0 z-10">
+                                        <tr>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Código
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Monto
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Pendiente
+
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Total
+
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Fecha Recibo
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Fecha Límite
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Estado
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Opciones
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    {/* Body */}
+                                    <tbody className="bg-gray-900 divide-y divide-gray-800">
+                                        {billing?.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={8} className="px-6 py-4 text-center text-gray-400">
+                                                    No hay Recibos registrados.
+                                                </td>
+                                            </tr>
+                                        ) : (
+                                            billing?.map((b) => (
+                                                <tr key={b.Id}>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {b.Code}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {b.Amount}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {b.OutstandingBalance ?? 0}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {b.Total}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {new Date(b.BillingDate).toLocaleDateString()}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {new Date(b.DueDate).toLocaleDateString()}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {b.StatusName}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                                                        <div className="flex items-center gap-3">
+                                                            {b.Total > 0 && (
+                                                                <button
+                                                                    onClick={() => openPaymentModal({ billId: b.Id, clientId: client.Id })}
+                                                                    className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
+                                                                >
+                                                                    Realizar Pago
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                    </td>
+
+                                                </tr>
+                                            ))
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                    ))}
+                    </div>
+
+                    {isPaymentOpen && itemPayment && (
+                        <ModalCreateClientPay
+                            entity="payment"
+                            item={itemPayment}
+                            onSubmitSuccess={() => {
+                                getDataDetail<ClientDetailResponseDto>("client", `${client.Id}`).then((updatedClient) => {
+                                    setClient(updatedClient);
+                                    setBilling(updatedClient.Billing);
+                                    setPayment(updatedClient.Payment);
+                                    setSubscriptions(updatedClient.Subscription);
+                                });
+                                closePaymentModal();
+                            }}
+                            onClose={closePaymentModal}
+                        />
+                    )}
+
+                    <div
+                        className={`${activeTab === "payment" ? "block" : "hidden"
+                            } p-4 md:p-8`}
+                    >
+
+                        <div className="flex-1 overflow-hidden border border-gray-700 rounded-lg">
+                            <div className="h-full overflow-y-auto">
+                                <table className="w-full table-fixed divide-y divide-gray-700">
+                                    {/* Opcional: fija anchos para evitar brincos */}
+                                    <colgroup>
+                                        <col className="w-[25%]" />
+                                        <col className="w-[25%]" />
+                                        <col className="w-[25%]" />
+                                        <col className="w-[25%]" />
+                                    </colgroup>
+
+                                    <thead className="bg-gray-800 sticky top-0 z-10">
+                                        <tr>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Codigo
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Recibo
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Monto Recibido
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                                                Fecha Pago
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody className="bg-gray-900 divide-y divide-gray-800">
+                                        {payment?.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={5} className="px-6 py-4 text-center text-gray-400">
+                                                    No hay pagos registrados
+                                                </td>
+                                            </tr>
+                                        ) : (
+                                            payment?.map((p) => (
+                                                <tr key={p.Id}>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {p.Code}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {p.BillingCode}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {p.Amount}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                                                        {new Date(p.PaymentDate).toLocaleString()}
+                                                    </td>
+                                                </tr>
+                                            ))
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
 
                     {client?.Subscription.map((subscription) => (
                         <div
                             className={`${activeTab === "subscription" ? "block" : "hidden"
                                 } p-4 md:p-8`}
-                            key={subscription.Id}
+                            key={subscription?.Id}
                         >
                             <h1 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                                 Subscripción
@@ -171,6 +348,7 @@ const ClientDetailPage = () => {
                             {/* Aquí puedes mapear la info de subscription */}
                         </div>
                     ))}
+
                 </div>
             </div>
         </>

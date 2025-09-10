@@ -105,13 +105,13 @@ const ClientPage = () => {
                                             {c.FullName ?? `${c.FirstName} ${c.LastName}`}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {c.CellPhone ?? c.Phone ?? "—"}
+                                            {c.CellPhone ?? "—"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {c.IsActive ? "Activo" : "Inactivo"}
+                                            {c.IsActive ? "Activo 🟢" : "Inactivo 🔴"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {c.LastBillingStatusName ? c.LastBillingStatusName : "Sin recibo"}
+                                            {c.LastBillingStatusName ? c.LastBillingStatusName : "Sin recibo 🧾"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex items-center gap-3">

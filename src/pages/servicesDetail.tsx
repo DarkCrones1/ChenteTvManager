@@ -28,7 +28,8 @@ const ServiceDetailPage = () => {
                 );
                 setService(data);
                 setPlatform(data.Platform);
-                setSubscriptions(data.Subscription || []);
+                setSubscriptions(data.Subscription);
+                console.log(data)
             } catch (error) {
                 console.error("Error al cargar cliente:", error);
             } finally {
@@ -104,7 +105,7 @@ const ServiceDetailPage = () => {
                             onClick={() => setActiveTab("subscription")}
                             className={`inline-block w-full p-4 ${activeTab === "subscription" ? "bg-gray-50 dark:bg-gray-700" : "hover:bg-gray-100 dark:hover:bg-gray-600"}`}
                         >
-                            Subscripciones
+                            Suscripciones
                         </button>
                     </li>
                 </ul>
@@ -149,7 +150,7 @@ const ServiceDetailPage = () => {
                                                 {sub.ClientFullName}
                                             </p>
                                             <p className="text-sm text-gray-500 dark:text-gray-400">
-                                                subscripción: {sub.IsCanceled ? "Cancelada 🔴" : "Activa 🟢"}
+                                                suscripción: {sub.IsCanceled ? "Cancelada 🔴" : "Activa 🟢"}
                                             </p>
                                         </div>
 

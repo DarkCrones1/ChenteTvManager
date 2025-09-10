@@ -137,7 +137,7 @@ const ServicePage = () => {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex items-center gap-3">
-                                                <button className="text-indigo-400 hover:text-indigo-300">✏</button>
+                                                <button className="text-indigo-400 hover:text-indigo-300 cursor-pointer">✏</button>
                                                 <Link
                                                     to={`/service/${s.Id}`}
                                                     className="text-indigo-400 hover:text-indigo-300"
@@ -146,8 +146,7 @@ const ServicePage = () => {
                                                 </Link>
                                                 <button
                                                     onClick={() => openModal({ id: s.Id, name: s.Name })}
-                                                    className="text-indigo-400 hover:text-indigo-300"
-                                                >
+                                                    className="text-indigo-400 hover:text-indigo-300 cursor-pointer"                                                >
                                                     🗑
                                                 </button>
                                             </div>
