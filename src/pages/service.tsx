@@ -133,7 +133,7 @@ const ServicePage = () => {
                                             {s.PlatformName ?? "—"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {s.Status ?? "—"}
+                                            {s.Status ? "Activo 🟢" : "Inactivo 🔴"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex items-center gap-3">

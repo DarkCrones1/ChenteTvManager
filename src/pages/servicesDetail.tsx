@@ -115,21 +115,36 @@ const ServiceDetailPage = () => {
                     {platform && (
                         <div className={`${activeTab === "platform" ? "block" : "hidden"} p-4 md:p-8`}>
                             <div className="grid max-w-screen-xl grid-cols-2 gap-4 mx-auto sm:grid-cols-3 xl:grid-cols-6">
-                                {Object.entries(platform)
-                                    .filter(([key]) => key !== "Id")
-                                    .map(([key, value]) => (
-                                        <div
-                                            key={key}
-                                            className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
-                                        >
-                                            <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                                                {key + ";"}
-                                            </p>
-                                            <p className="text-base text-gray-900 dark:text-white">
-                                                {String(value)}
-                                            </p>
-                                        </div>
-                                    ))}
+                                <div
+                                    className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                >
+                                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                        Plataforma
+                                    </p>
+                                    <p className="text-base text-gray-900 dark:text-white">
+                                        {platform.Name}
+                                    </p>
+                                </div>
+                                <div
+                                    className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                >
+                                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                        Descripción
+                                    </p>
+                                    <p className="text-base text-gray-900 dark:text-white">
+                                        {platform.Description}
+                                    </p>
+                                </div>
+                                <div
+                                    className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                >
+                                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                        Estado
+                                    </p>
+                                    <p className="text-base text-gray-900 dark:text-white">
+                                        {platform.Status ? "Activo 🟢" : "Inactivo 🔴"}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     )}

@@ -52,6 +52,11 @@ const SubscriptionPage = () => {
         fetchData()
     }, []);
 
+    if (loading) {
+        return <p className="text-white p-4">Cargando Suscripciones...</p>;
+    }
+
+
     return (
         <div className="h-[calc(100vh-120px)] w-full bg-gray-900 p-6 flex flex-col">
             {/* Header */}
@@ -66,7 +71,7 @@ const SubscriptionPage = () => {
                     onClick={openCreateModal}
                     className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
                 >
-                    Agregar Subscripcion
+                    Agregar Suscripcion
                 </button>
             </div>
 
@@ -115,7 +120,7 @@ const SubscriptionPage = () => {
                             {subscription.length === 0 ? (
                                 <tr>
                                     <td colSpan={7} className="px-6 py-4 text-center text-gray-400">
-                                        No hay Subscripciones registradas.
+                                        No hay Susscripciones registradas.
                                     </td>
                                 </tr>
                             ) : (

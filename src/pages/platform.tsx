@@ -116,7 +116,7 @@ const PlatformPage = () => {
                                             {p.Description ?? p.Description ?? "—"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {p.Status ?? p.Status ?? "—"}
+                                            {p.Status ? "Activa 🟢" : "Inactiva 🔴"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex space-x-3">

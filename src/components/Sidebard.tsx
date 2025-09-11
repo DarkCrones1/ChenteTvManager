@@ -72,7 +72,7 @@ export default function Sidebar() {
                                 <span className="ms-3">Recibos</span>
                             </NavLink>
                         </li>
-                        <li>
+                        {/* <li>
                             <NavLink
                                 to="/payment"
                                 className="flex items-center p-2 text-gray-900 rounded-lg 
@@ -80,7 +80,7 @@ export default function Sidebar() {
                             >
                                 <span className="ms-3">Pagos</span>
                             </NavLink>
-                        </li>
+                        </li> */}
                         <li>
                             <NavLink
                                 to="/service"

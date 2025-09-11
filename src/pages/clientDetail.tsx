@@ -144,7 +144,7 @@ const ClientDetailPage = () => {
                                 : "hover:bg-gray-100 dark:hover:bg-gray-600"
                                 }`}
                         >
-                            Subscripción
+                            Suscripción
                         </button>
                     </li>
                 </ul>
@@ -235,7 +235,7 @@ const ClientDetailPage = () => {
                                                     </td>
                                                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                                                         <div className="flex items-center gap-3">
-                                                            {b.Total > 0 && (
+                                                            {b.Total > 0 && new Date() < new Date(b.DueDate) && (
                                                                 <button
                                                                     onClick={() => openPaymentModal({ billId: b.Id, clientId: client.Id })}
                                                                     className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
@@ -336,18 +336,68 @@ const ClientDetailPage = () => {
                         </div>
                     </div>
 
-                    {client?.Subscription.map((subscription) => (
-                        <div
-                            className={`${activeTab === "subscription" ? "block" : "hidden"
-                                } p-4 md:p-8`}
-                            key={subscription?.Id}
-                        >
-                            <h1 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-                                Subscripción
-                            </h1>
-                            {/* Aquí puedes mapear la info de subscription */}
-                        </div>
-                    ))}
+                    <div className="flex-1 border-t border-gray-200 dark:border-gray-600 overflow-y-auto">
+                        {client?.Subscription.map((subscription) => (
+                            <div
+                                className={`${activeTab === "subscription" ? "block" : "hidden"
+                                    } p-4 md:p-8`}
+                                key={subscription?.Id}
+                            >
+                                <div className="grid max-w-screen-xl grid-cols-2 gap-4 mx-auto sm:grid-cols-3 xl:grid-cols-6">
+                                    <div
+                                        className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                    >
+                                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                            Codigo
+                                        </p>
+                                        <p className="text-base text-gray-900 dark:text-white">
+                                            {subscription.Code}
+                                        </p>
+                                    </div>
+                                    <div
+                                        className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                    >
+                                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                            Servicio
+                                        </p>
+                                        <p className="text-base text-gray-900 dark:text-white">
+                                            {subscription.ServiceName}
+                                        </p>
+                                    </div>
+                                    <div
+                                        className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                    >
+                                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                            Fecha de Inicio
+                                        </p>
+                                        <p className="text-base text-gray-900 dark:text-white">
+                                            {new Date(subscription.StartDate).toLocaleDateString()}
+                                        </p>
+                                    </div>
+                                    <div
+                                        className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                    >
+                                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                            Fecha de Corte
+                                        </p>
+                                        <p className="text-base text-gray-900 dark:text-white">
+                                            {new Date(subscription.EndDate).toLocaleDateString()}
+                                        </p>
+                                    </div>
+                                    <div
+                                        className="p-2 border rounded-md shadow-sm bg-white dark:bg-gray-800"
+                                    >
+                                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                            Estado de la Suscripción
+                                        </p>
+                                        <p className="text-base text-gray-900 dark:text-white">
+                                            {subscription.IsCanceled ? "Inactiva 🔴" : "Activa 🟢"}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
 
                 </div>
             </div>

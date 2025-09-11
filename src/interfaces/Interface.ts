@@ -140,7 +140,7 @@ export interface ServiceCreateRequestDto extends BaseCatalogCreateRequestDto {
     PlatformName?: string;
 }
 
-export interface SubscripcionCreateREquestDto {
+export interface SubscriptionCreateRequestDto {
     ClientId: number;
     ServiceId: number;
 }
