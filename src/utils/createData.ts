@@ -1,4 +1,5 @@
 import type { APIResponse } from "../interfaces/Interface";
+import API_URL from "./Api";
 
 // createData.ts
 export const createData = async <T, E>(
@@ -6,8 +7,7 @@ export const createData = async <T, E>(
     entity: string
 ): Promise<E> => {
     try {
-        const url = import.meta.env.VITE_API_TEST_URL;
-        const response = await fetch(`${url}${entity}`, {
+        const response = await fetch(`${API_URL}${entity}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

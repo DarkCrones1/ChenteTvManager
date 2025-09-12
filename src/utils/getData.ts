@@ -1,11 +1,11 @@
 import type { APIResponse } from "../interfaces/Interface";
+import API_URL from "./Api";
 
 export const getData = async <T>(
     entity: string,
     filters?: Record<string, string | number | boolean>
 ): Promise<T> => {
     try {
-        const url = import.meta.env.VITE_API_TEST_URL;
 
         // Convierte el objeto de filtros en query params
         const params = filters ? new URLSearchParams(
@@ -17,7 +17,7 @@ export const getData = async <T>(
             }, {} as Record<string, string>)
         ).toString() : "";
 
-        const fullUrl = params ? `${url}${entity}?${params}` : `${url}${entity}`;
+        const fullUrl = params ? `${API_URL}${entity}?${params}` : `${API_URL}${entity}`;
         const response = await fetch(fullUrl);
 
         if (!response.ok) {

@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import ClientPage from "../pages/client";
 import PlatformPage from "../pages/platform";
-import PaymentPage from "../pages/payment";
+// import PaymentPage from "../pages/payment";
 import ServicePage from "../pages/service";
 import SubscriptionPage from "../pages/subscription";
 import BillingPage from "../pages/billing";
@@ -21,7 +21,7 @@ const Dashboard = () => {
                 <Route path="/client" element={<ClientPage />} />
                 <Route path="/client/:id" element={<ClientDetailPage />} />
                 <Route path="/billing" element={<BillingPage />} />
-                <Route path="/payment" element={<PaymentPage />} />
+                {/* <Route path="/payment" element={<PaymentPage />} /> */}
                 <Route path="/platform" element={<PlatformPage />} />
                 <Route path="/platform/:id" element={<PlatformDetalPage />} />
                 <Route path="/service" element={<ServicePage />} />

@@ -1,3 +1,4 @@
+import API_URL from "./Api";
 
 
 export async function deleteData(
@@ -6,8 +7,7 @@ export async function deleteData(
 ): Promise<void> {
 
     try {
-        const url = import.meta.env.VITE_API_TEST_URL;
-        const response = await fetch(`${url}${entity}/${Id}`, {
+        const response = await fetch(`${API_URL}${entity}/${Id}`, {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",

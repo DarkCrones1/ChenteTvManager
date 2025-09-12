@@ -1,9 +1,9 @@
 import type { APIResponse } from "../interfaces/Interface";
+import API_URL from "./Api";
 
 export const getDataDetail = async <T>(entity: string, id: string): Promise<T> => {
     try {
-        const url = import.meta.env.VITE_API_TEST_URL;
-        const response = await fetch(`${url}${entity}/${id}`);
+        const response = await fetch(`${API_URL}${entity}/${id}`);
 
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);

@@ -4,7 +4,6 @@ import { getDataDetail } from "../utils/getDataDetail";
 import type { BillingResponseDto, ClientDetailResponseDto, PaymentResponseDto, SubscriptionResponseDto } from "../interfaces/Interface";
 import NotFoundPage from "./notFound";
 import ModalCreateClientPay from "../components/MoldalCreateClientPay";
-import { getData } from "../utils/getData";
 
 const ClientDetailPage = () => {
     const params = useParams<{ id: string }>();
@@ -235,14 +234,19 @@ const ClientDetailPage = () => {
                                                     </td>
                                                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                                                         <div className="flex items-center gap-3">
-                                                            {b.Total > 0 && new Date() < new Date(b.DueDate) && (
-                                                                <button
-                                                                    onClick={() => openPaymentModal({ billId: b.Id, clientId: client.Id })}
-                                                                    className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
-                                                                >
-                                                                    Realizar Pago
-                                                                </button>
-                                                            )}
+                                                            {b.Total > 0 &&
+                                                                b.Status !== 4 &&
+                                                                b.Status !== 5 &&
+                                                                new Date() >= new Date(b.BillingDate) &&
+                                                                new Date() <= new Date(b.DueDate) && (
+                                                                    <button
+                                                                        onClick={() => openPaymentModal({ billId: b.Id, clientId: client.Id })}
+                                                                        className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
+                                                                    >
+                                                                        Realizar Pago
+                                                                    </button>
+                                                                )}
+
                                                         </div>
                                                     </td>
 

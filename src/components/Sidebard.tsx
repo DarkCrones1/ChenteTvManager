@@ -1,17 +1,19 @@
 import { NavLink } from "react-router-dom";
+import { useState } from "react";
 
 export default function Sidebar() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const toggleSidebar = () => setIsOpen(!isOpen);
+
     return (
-        <div className="bg-gray-800 text-white w-64 h-full">
+        <>
             {/* Botón hamburguesa (solo visible en móvil) */}
             <button
-                data-drawer-target="default-sidebar"
-                data-drawer-toggle="default-sidebar"
-                aria-controls="default-sidebar"
-                type="button"
+                onClick={toggleSidebar}
                 className="inline-flex items-center p-2 mt-2 ms-3 text-sm text-gray-500 rounded-lg sm:hidden 
                            hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 
-                           dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                           dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600 z-50 fixed"
             >
                 <span className="sr-only">Open sidebar</span>
                 <svg
@@ -38,18 +40,15 @@ export default function Sidebar() {
 
             {/* Sidebar */}
             <aside
-                id="default-sidebar"
-                className="fixed top-0 left-0 z-40 w-64 h-screen transition-transform 
-                           -translate-x-full sm:translate-x-0"
-                aria-label="Sidebar"
+                className={`fixed top-0 left-0 z-40 w-64 h-screen bg-gray-50 dark:bg-gray-800 overflow-y-auto transition-transform
+                    transform ${isOpen ? "translate-x-0" : "-translate-x-full"} sm:translate-x-0`}
             >
-                <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
+                <div className="h-full px-3 py-4">
                     <ul className="space-y-2 font-medium">
                         <li>
                             <NavLink
                                 to="/"
-                                className="flex items-center p-2 text-gray-900 rounded-lg 
-                                           dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
                             >
                                 <span className="ms-3">Panel de Gestión</span>
                             </NavLink>
@@ -57,8 +56,7 @@ export default function Sidebar() {
                         <li>
                             <NavLink
                                 to="/client"
-                                className="flex items-center p-2 text-gray-900 rounded-lg 
-                                           dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
                             >
                                 <span className="ms-3">Clientes</span>
                             </NavLink>
@@ -66,26 +64,15 @@ export default function Sidebar() {
                         <li>
                             <NavLink
                                 to="/billing"
-                                className="flex items-center p-2 text-gray-900 rounded-lg 
-                                           dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
                             >
                                 <span className="ms-3">Recibos</span>
                             </NavLink>
                         </li>
-                        {/* <li>
-                            <NavLink
-                                to="/payment"
-                                className="flex items-center p-2 text-gray-900 rounded-lg 
-                                           dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
-                            >
-                                <span className="ms-3">Pagos</span>
-                            </NavLink>
-                        </li> */}
                         <li>
                             <NavLink
                                 to="/service"
-                                className="flex items-center p-2 text-gray-900 rounded-lg 
-                                           dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
                             >
                                 <span className="ms-3">Paquetes</span>
                             </NavLink>
@@ -93,8 +80,7 @@ export default function Sidebar() {
                         <li>
                             <NavLink
                                 to="/subscription"
-                                className="flex items-center p-2 text-gray-900 rounded-lg 
-                                           dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
                             >
                                 <span className="ms-3">Suscripciones</span>
                             </NavLink>
@@ -102,8 +88,7 @@ export default function Sidebar() {
                         <li>
                             <NavLink
                                 to="/platform"
-                                className="flex items-center p-2 text-gray-900 rounded-lg 
-                                           dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
                             >
                                 <span className="ms-3">Plataformas</span>
                             </NavLink>
@@ -112,7 +97,10 @@ export default function Sidebar() {
                 </div>
             </aside>
 
-
-        </div>
+            {/* Contenido principal */}
+            <div className="sm:ml-64 transition-all">
+                {/* Aquí va el contenido de la página */}
+            </div>
+        </>
     );
 }
