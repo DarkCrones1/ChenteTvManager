@@ -1,8 +1,10 @@
+import type { APIResponse } from "../interfaces/Interface";
+
 // createData.ts
-export const createData = async <T>(
+export const createData = async <T, E>(
     formData: T,
     entity: string
-): Promise<void> => {
+): Promise<E> => {
     try {
         const url = import.meta.env.VITE_API_TEST_URL;
         const response = await fetch(`${url}${entity}`, {
@@ -14,10 +16,13 @@ export const createData = async <T>(
             body: JSON.stringify(formData),
         });
 
-        console.log(`${url}${entity}`)
+        
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
+
+        const data: APIResponse<E> = await response.json();
+        return data.Data;
     } catch (error) {
         console.error("Error al enviar datos:", error);
         throw error;

@@ -117,12 +117,9 @@ export interface BaseCatalogCreateRequestDto {
 
 export interface ClientCreateRequestDto {
     FirstName: string;
-    MiddleName?: string;
     LastName: string;
-    PhoneNumber: string;
-    Phone?: string;
+    CellPhone: string;
     Gender: number;
-    BirthDate: Date;
 }
 
 export interface PaymentCreateRequestDto {
