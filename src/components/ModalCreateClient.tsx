@@ -14,7 +14,7 @@ interface AddDataProps {
   onClose: () => void;
 }
 
-export default function ModalCreateSubscription({
+export default function ModalCreateClient({
   onSubmitSuccess,
   entity,
   onClose,
@@ -128,7 +128,7 @@ export default function ModalCreateSubscription({
           </select>
 
           <button type="submit" className="w-full py-2 bg-blue-600 text-white rounded">
-            Agregar Suscripción
+            Agregar Cliente
           </button>
           <button type="button" onClick={onClose} className="w-full py-2 bg-gray-300 rounded">
             Cancelar

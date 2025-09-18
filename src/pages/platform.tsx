@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { getData } from "../utils/getData";
-import type { PlatformResponseDto } from "../interfaces/Interface";
+import type { PlatformQueryFilter, PlatformResponseDto } from "../interfaces/Interface";
 import ModalDelete from "../components/ModalDelete";
-import ModalCreateBaseCatalog from "../components/ModalCreateBaseCatalog";
+import ModalCreatePlatform from "../components/ModalCreatePlatform";
+import ModalUpdatePlatform from "../components/ModalUpdatePlatform";
 
 
 const PlatformPage = () => {
@@ -26,13 +27,35 @@ const PlatformPage = () => {
     const openCreateModal = () => setIsCreateOpen(true);
     const closeCreateModal = () => setIsCreateOpen(false);
 
+    const [isEditeOpen, setIsEditeOpen] = useState(false);
+    const [idEdit, setIdEdit] = useState<string>("");
 
+    const openEditeModal = (id: { id: number }) => {
+        setIsEditeOpen(true);
+        setIdEdit(id.id.toString());
+    };
+    const closeEditeModal = () => setIsEditeOpen(false);
+
+    const filters: PlatformQueryFilter = {
+        Id: undefined,
+        Name: "",
+        Description: "",
+        IsDeleted: undefined,
+        PageNumber: 1,
+        PageSize: 30
+    };
 
     useEffect(() => {
         const fetchPlatforms = async () => {
             try {
+                const queryFilters = Object.entries(filters).reduce((acc, [key, value]) => {
+                    if (value !== undefined && value !== null) {
+                        acc[key] = value;
+                    }
+                    return acc;
+                }, {} as Record<string, string | number | boolean>);
                 const data = await getData<PlatformResponseDto[]>(
-                    "platform"
+                    "platform", queryFilters
                 );
                 setPlatform(data);
             } catch (error) {
@@ -116,12 +139,15 @@ const PlatformPage = () => {
                                             {p.Description ?? p.Description ?? "—"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {p.Status ? "Activa 🟢" : "Inactiva 🔴"}
+                                            {p.IsActive ? "Activa 🟢" : "Inactiva 🔴"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex space-x-3">
-                                                <button className="text-indigo-400 hover:text-indigo-300 cursor-pointer">✏</button>
-                                                {/* <Link to={`/platform/${p.Id}`} key={p.Id} className="text-indigo-400 hover:text-indigo-300">🔍</Link> */}
+                                                <button
+                                                    onClick={() => openEditeModal({ id: p.Id })}
+                                                    className="text-indigo-400 hover:text-indigo-300 cursor-pointer">
+                                                    ✏
+                                                </button>
                                                 <button
                                                     onClick={() => openModal({ id: p.Id, name: p.Name })}
                                                     className="text-indigo-400 hover:text-indigo-300 mr-2 cursor-pointer"
@@ -133,11 +159,37 @@ const PlatformPage = () => {
                                         </td>
                                     </tr>
                                 ))
+
                             )}
                         </tbody>
                     </table>
                 </div>
             </div>
+
+            {isCreateOpen && (
+                <ModalCreatePlatform
+                    entity="platform"
+                    onSubmitSuccess={() => {
+                        // recargar lista
+                        getData<PlatformResponseDto[]>("platform").then(setPlatform);
+                        closeCreateModal();
+                    }}
+                    onClose={closeCreateModal}
+                />
+            )}
+
+            {isEditeOpen && (
+                <ModalUpdatePlatform
+                    id={idEdit}
+                    entity="platform"
+                    onSubmitSuccess={() => {
+                        getData<PlatformResponseDto[]>("platform").then(setPlatform);
+                        closeEditeModal();
+                    }}
+                    onClose={closeEditeModal}
+                />
+            )}
+
             {isOpen && platformtoDelete && (
                 <ModalDelete
                     isOpen={isOpen}
@@ -148,17 +200,6 @@ const PlatformPage = () => {
                         getData<PlatformResponseDto[]>("platform").then(setPlatform);
                         closeModal();
                     }}
-                />
-            )}
-            {isCreateOpen && (
-                <ModalCreateBaseCatalog
-                    entity="platform"
-                    onSubmitSuccess={() => {
-                        // recargar lista
-                        getData<PlatformResponseDto[]>("platform").then(setPlatform);
-                        closeCreateModal();
-                    }}
-                    onClose={closeCreateModal}
                 />
             )}
 

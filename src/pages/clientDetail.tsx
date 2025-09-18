@@ -237,7 +237,6 @@ const ClientDetailPage = () => {
                                                             {b.Total > 0 &&
                                                                 b.Status !== 4 &&
                                                                 b.Status !== 5 &&
-                                                                new Date() >= new Date(b.BillingDate) &&
                                                                 new Date() <= new Date(b.DueDate) && (
                                                                     <button
                                                                         onClick={() => openPaymentModal({ billId: b.Id, clientId: client.Id })}
@@ -264,11 +263,11 @@ const ClientDetailPage = () => {
                             entity="payment"
                             item={itemPayment}
                             onSubmitSuccess={() => {
-                                getDataDetail<ClientDetailResponseDto>("client", `${client.Id}`).then((updatedClient) => {
-                                    setClient(updatedClient);
-                                    setBilling(updatedClient.Billing);
-                                    setPayment(updatedClient.Payment);
-                                    setSubscriptions(updatedClient.Subscription);
+                                getDataDetail<ClientDetailResponseDto>("client", `${client.Id}`).then((updatedInfoClient) => {
+                                    setClient(updatedInfoClient);
+                                    setBilling(updatedInfoClient.Billing);
+                                    setPayment(updatedInfoClient.Payment);
+                                    setSubscriptions(updatedInfoClient.Subscription);
                                 });
                                 closePaymentModal();
                             }}

@@ -1,15 +1,11 @@
 import { useEffect, useState } from "react";
 import type { SubscriptionResponseDto } from "../interfaces/Interface";
 import { getData } from "../utils/getData";
-import ModalCreateSubscription from "../components/ModalCreateSubscription";
 
 const SubscriptionPage = () => {
   const [subscription, setSubscription] = useState<SubscriptionResponseDto[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
-
-  const openCreateModal = () => setIsCreateOpen(true);
-  const closeCreateModal = () => setIsCreateOpen(false);
+  
 
   const filters = {
     PageNumber: 1,
@@ -50,12 +46,6 @@ const SubscriptionPage = () => {
             Lista de todas las Suscripciones registradas en el sistema.
           </p>
         </div>
-        <button
-          onClick={openCreateModal}
-          className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
-        >
-          Agregar Suscripción
-        </button>
       </div>
 
       {/* Tabla */}
@@ -65,10 +55,10 @@ const SubscriptionPage = () => {
             <colgroup>
               <col className="w-[18%]" />
               <col className="w-[34%]" />
+              <col className="w-[11%]" />
               <col className="w-[12%]" />
               <col className="w-[12%]" />
-              <col className="w-[12%]" />
-              <col className="w-[10%]" />
+              <col className="w-[11%]" />
             </colgroup>
 
             <thead className="bg-gray-800 sticky top-0 z-10">
@@ -111,18 +101,6 @@ const SubscriptionPage = () => {
           </table>
         </div>
       </div>
-
-      {/* Modal de creación */}
-      {isCreateOpen && (
-        <ModalCreateSubscription
-          entity="subscription"
-          onSubmitSuccess={() => {
-            fetchData();
-            closeCreateModal();
-          }}
-          onClose={closeCreateModal}
-        />
-      )}
     </div>
   );
 };

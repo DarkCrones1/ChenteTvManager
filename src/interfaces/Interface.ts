@@ -134,7 +134,6 @@ export interface ServiceCreateRequestDto extends BaseCatalogCreateRequestDto {
     TVCount: number;
     MonthlyPrice: number;
     PlatformId: number;
-    PlatformName?: string;
 }
 
 export interface SubscriptionCreateRequestDto {
@@ -142,11 +141,19 @@ export interface SubscriptionCreateRequestDto {
     ServiceId: number;
 }
 
+// interfaces update DTOs for the application
+// these interfaces define the structure of the data sent to the API endpoints for updating existing records.
+
+export interface BaseCatalogUpdateRequestDto {
+    Name: string;
+    Description: string;
+}
+
 // QueryFilters
 
 export interface PaginationControlRequestFilter {
-    PageSize: 15;
-    PageNumber: 1;
+    PageSize?: number;
+    PageNumber?: number;
 }
 
 export interface BillingQueryFilter extends PaginationControlRequestFilter {
@@ -156,4 +163,31 @@ export interface BillingQueryFilter extends PaginationControlRequestFilter {
     BillingDate: Date | null,
     DueDate: Date,
     StatusName: string,
+}
+
+export interface PlatformQueryFilter extends PaginationControlRequestFilter {
+    Id?: number,
+    Name: string,
+    Description: string,
+    IsDeleted?: boolean
+}
+
+export interface ServiceQueryFilter extends PaginationControlRequestFilter {
+    Id?: number,
+    Name: string,
+    Description: string,
+    PlatformId?: number,
+    IsDeleted?: boolean
+    TVCount?: number;
+    MonthlyPrice?: number;
+}
+
+export interface ClientQueryFilter extends PaginationControlRequestFilter {
+    Id?: number,
+    FirstName: string,
+    LastName: string,
+    CellPhone: string
+    Gender?: number,
+    IsDeleted?: boolean
+    LastBillingStatus?: number;
 }

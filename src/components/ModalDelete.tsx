@@ -13,7 +13,8 @@ export default function ModalDelete({ isOpen, closeModal, item, entity, onDelete
 
     const onSubmit = async () => {
         try {
-            await deleteData(item.id, entity);
+            const flag = await deleteData(item.id, entity);
+            console.log("Eliminar:", flag);
             if (onDeleteSuccess) {
                 onDeleteSuccess();
             }

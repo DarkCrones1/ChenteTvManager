@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import type { ServiceResponseDto } from "../interfaces/Interface";
+import type { ServiceQueryFilter, ServiceResponseDto } from "../interfaces/Interface";
 import { getData } from "../utils/getData";
 import ModalCreateService from "../components/ModalCreateService";
 import ModalDelete from "../components/ModalDelete";
 import { Link } from "react-router-dom";
+import ModalUpdateService from "../components/ModalUpdateService";
 
 const ServicePage = () => {
     const [service, setService] = useState<ServiceResponseDto[]>([]);
@@ -26,11 +27,37 @@ const ServicePage = () => {
     const openCreateModal = () => setIsCreateOpen(true);
     const closeCreateModal = () => setIsCreateOpen(false);
 
+    const [isEditeOpen, setIsEditeOpen] = useState(false);
+    const [idEdit, setIdEdit] = useState<string>("");
+
+    const openEditeModal = (id: { id: number }) => {
+        setIsEditeOpen(true);
+        setIdEdit(id.id.toString());
+    };
+    const closeEditeModal = () => setIsEditeOpen(false);
+
+    const filters: ServiceQueryFilter = {
+        Name: "",
+        Description: "",
+        PlatformId: undefined,
+        MonthlyPrice: undefined,
+        TVCount: undefined,
+        IsDeleted: undefined,
+        PageNumber: 1,
+        PageSize: undefined
+    };
+
     useEffect(() => {
         const fetchServices = async () => {
             try {
+                const queryFilters = Object.entries(filters).reduce((acc, [key, value]) => {
+                    if (value !== undefined && value !== null) {
+                        acc[key] = value;
+                    }
+                    return acc;
+                }, {} as Record<string, string | number | boolean>);
                 const data = await getData<ServiceResponseDto[]>(
-                    "service"
+                    "service", queryFilters
                 );
                 setService(data);
             } catch (error) {
@@ -133,11 +160,16 @@ const ServicePage = () => {
                                             {s.PlatformName ?? "—"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                                            {s.Status ? "Activo 🟢" : "Inactivo 🔴"}
+                                            {s.IsActive ? "Activo 🟢" : "Inactivo 🔴"}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <div className="flex items-center gap-3">
-                                                <button className="text-indigo-400 hover:text-indigo-300 cursor-pointer">✏</button>
+                                                <button
+                                                    className="text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                                                    onClick={() => openEditeModal({ id: s.Id })}
+                                                >
+                                                    ✏
+                                                </button>
                                                 <Link
                                                     to={`/service/${s.Id}`}
                                                     className="text-indigo-400 hover:text-indigo-300"
@@ -159,7 +191,29 @@ const ServicePage = () => {
                 </div>
             </div>
 
-            {/* Modales */}
+            {isCreateOpen && (
+                <ModalCreateService
+                    entity="service"
+                    onSubmitSuccess={() => {
+                        getData<ServiceResponseDto[]>("service").then(setService);
+                        closeCreateModal();
+                    }}
+                    onClose={closeCreateModal}
+                />
+            )}
+
+            {isEditeOpen && (
+                <ModalUpdateService
+                    id={idEdit}
+                    entity="service"
+                    onSubmitSuccess={() => {
+                        getData<ServiceResponseDto[]>("service").then(setService);
+                        closeEditeModal();
+                    }}
+                    onClose={closeEditeModal}
+                />
+            )}
+
             {isOpen && servicetoDelete && (
                 <ModalDelete
                     isOpen={isOpen}
@@ -173,16 +227,7 @@ const ServicePage = () => {
                 />
             )}
 
-            {isCreateOpen && (
-                <ModalCreateService
-                    entity="service"
-                    onSubmitSuccess={() => {
-                        getData<ServiceResponseDto[]>("service").then(setService);
-                        closeCreateModal();
-                    }}
-                    onClose={closeCreateModal}
-                />
-            )}
+
         </div>
     );
 

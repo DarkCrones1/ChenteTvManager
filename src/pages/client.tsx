@@ -1,49 +1,82 @@
 import { useEffect, useState } from "react";
 import { getData } from "../utils/getData";
-import type { ClientResponseDto } from "../interfaces/Interface";
+import type { ClientQueryFilter, ClientResponseDto } from "../interfaces/Interface";
 import { Link } from "react-router-dom";
+import ModalCreateClient from "../components/ModalCreateClient";
+import ModalUpdateClient from "../components/ModalUpdateClient";
 import ModalDelete from "../components/ModalDelete";
 
 const ClientPage = () => {
-    const [clients, setClients] = useState<ClientResponseDto[]>([]);
-    const [loading, setLoading] = useState(true);
+  const [clients, setClients] = useState<ClientResponseDto[]>([]);
+  const [loading, setLoading] = useState(true);
 
-    const [isOpen, setIsOpen] = useState(false);
-    const [clienttoDelete, setclienttoDelete] = useState<{ id: number; name: string } | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [clienttoDelete, setclienttoDelete] = useState<{ id: number; name: string } | null>(null);
+
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+  const openCreateModal = () => setIsCreateOpen(true);
+  const closeCreateModal = () => setIsCreateOpen(false);
 
 
-    const openModal = (item: { id: number; name: string }) => {
-        setclienttoDelete(item);
-        setIsOpen(true);
+  const openModal = (item: { id: number; name: string }) => {
+    setclienttoDelete(item);
+    setIsOpen(true);
+  };
+  const closeModal = () => {
+    setIsOpen(false);
+    setclienttoDelete(null);
+  };
+
+  const [isEditeOpen, setIsEditeOpen] = useState(false);
+  const [idEdit, setIdEdit] = useState<string>("");
+
+  const openEditeModal = (id: { id: number }) => {
+    setIsEditeOpen(true);
+    setIdEdit(id.id.toString());
+  };
+  const closeEditeModal = () => setIsEditeOpen(false);
+
+  const filters: ClientQueryFilter = {
+    FirstName: "",
+    LastName: "",
+    CellPhone: "",
+    Gender: undefined,
+    IsDeleted: undefined,
+    LastBillingStatus: undefined,
+    PageNumber: 1,
+    PageSize: undefined
+  }
+
+  useEffect(() => {
+    const fetClients = async () => {
+      try {
+        const queryFilters = Object.entries(filters).reduce((acc, [key, value]) => {
+          if (value !== undefined && value !== null) {
+            acc[key] = value;
+          }
+          return acc;
+        }, {} as Record<string, string | number | boolean>);
+        const data = await getData<ClientResponseDto[]>(
+          "client",
+          queryFilters
+        );
+        setClients(data);
+      } catch (error) {
+        console.error("Error al cargar clientes:", error);
+      } finally {
+        setLoading(false);
+      }
     };
-    const closeModal = () => {
-        setIsOpen(false);
-        setclienttoDelete(null);
-    };
 
+    fetClients();
+  }, []);
 
-    useEffect(() => {
-        const fetClients = async () => {
-            try {
-                const data = await getData<ClientResponseDto[]>(
-                    "client"
-                );
-                setClients(data);
-            } catch (error) {
-                console.error("Error al cargar clientes:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
+  if (loading) {
+    return <p className="text-white p-4">Cargando clientes...</p>;
+  }
 
-        fetClients();
-    }, []);
-
-    if (loading) {
-        return <p className="text-white p-4">Cargando clientes...</p>;
-    }
-
-    return (
+  return (
     <div className="flex">
 
       {/* Contenido principal */}
@@ -56,8 +89,11 @@ const ClientPage = () => {
               Lista de todos los clientes registrados en el sistema.
             </p>
           </div>
-          <button className="px-4 py-2 text-sm sm:text-base font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600">
-            Agregar cliente
+          <button
+            onClick={openCreateModal}
+            className="px-4 py-2 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600"
+          >
+            Agregar Cliente
           </button>
         </div>
 
@@ -117,11 +153,16 @@ const ClientPage = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm">
                         <div className="flex items-center gap-3">
-                          <button className="text-indigo-400 hover:text-indigo-300">✏</button>
+                          <button
+                            className="text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                            onClick={() => openEditeModal({ id: c.Id })}
+                          >
+                            ✏
+                          </button>
                           <Link to={`/client/${c.Id}`} className="text-indigo-400 hover:text-indigo-300">🔍</Link>
                           <button
                             onClick={() => openModal({ id: c.Id, name: c.FirstName })}
-                            className="text-indigo-400 hover:text-indigo-300"
+                            className="text-indigo-400 hover:text-indigo-300 cursor-pointer"
                           >
                             🗑
                           </button>
@@ -135,32 +176,27 @@ const ClientPage = () => {
           </div>
         </div>
 
-        {/* Cards para móvil */}
-        <div className="flex flex-col gap-4 sm:hidden">
-          {clients.length === 0 ? (
-            <p className="text-gray-400 text-center">No hay clientes registrados</p>
-          ) : (
-            clients.map((c) => (
-              <div key={c.Id} className="bg-gray-800 p-4 rounded-lg flex flex-col gap-2">
-                <p className="text-white font-medium">{c.FullName ?? `${c.FirstName} ${c.LastName}`}</p>
-                <p className="text-gray-300 text-sm">Tel: {c.CellPhone ?? "—"}</p>
-                <p className="text-gray-300 text-sm">Estado: {c.IsActive ? "Activo 🟢" : "Inactivo 🔴"}</p>
-                <p className="text-gray-300 text-sm">Último Recibo: {c.LastBillingStatusName ?? "Sin recibo 🧾"}</p>
-                <div className="flex gap-3 mt-2">
-                  <button className="text-indigo-400 hover:text-indigo-300">✏</button>
-                  <Link to={`/client/${c.Id}`} className="text-indigo-400 hover:text-indigo-300">🔍</Link>
-                  <button
-                    onClick={() => openModal({ id: c.Id, name: c.FirstName })}
-                    className="text-indigo-400 hover:text-indigo-300"
-                  >
-                    🗑
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-
+        {isCreateOpen && (
+          <ModalCreateClient
+            entity="subscription"
+            onSubmitSuccess={() => {
+              getData<ClientResponseDto[]>("client").then(setClients);
+              closeCreateModal();
+            }}
+            onClose={closeCreateModal}
+          />
+        )}
+        {isEditeOpen && (
+          <ModalUpdateClient
+            id={idEdit}
+            entity="client"
+            onSubmitSuccess={() => {
+              getData<ClientResponseDto[]>("client").then(setClients);
+              closeEditeModal();
+            }}
+            onClose={closeEditeModal}
+          />
+        )}
         {/* Modal de eliminar */}
         {isOpen && clienttoDelete && (
           <ModalDelete
